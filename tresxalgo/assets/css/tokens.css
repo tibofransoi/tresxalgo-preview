@@ -1,0 +1,102 @@
+/* ============================================================
+   TresxAlgo Design Tokens
+   Exposed as CSS custom properties. Consumed by SCSS, theme.json,
+   and any custom blocks.
+   ============================================================ */
+
+:root {
+  /* ── Colors ───────────────────────────────────────────────── */
+  --color-bg-deep:       #07091F;
+  --color-bg-navy:       #0A1035;
+  --color-bg-purple:     #2B0A5E;
+  --color-bg-purple-hi:  #3D0F7A;
+
+  --color-accent-cyan:    #4DC9FF;
+  --color-accent-magenta: #E91E8C;
+  --color-accent-purple:  #8B3FFF;
+
+  --color-text-primary: #FFFFFF;
+  --color-text-muted:   rgba(255, 255, 255, 0.72);
+  --color-text-faint:   rgba(255, 255, 255, 0.50);
+
+  --color-card-bg:       rgba(10, 16, 53, 0.55);
+  --color-card-border:   rgba(255, 255, 255, 0.08);
+  --color-card-border-hi:rgba(77, 201, 255, 0.30);
+
+  --color-button-bg:   #FFFFFF;
+  --color-button-text: #0A1035;
+
+  /* ── Gradients ─────────────────────────────────────────────── */
+  --gradient-page:
+    radial-gradient(at 0% 0%, #0A1035 0%, transparent 50%),
+    radial-gradient(at 100% 100%, #3D0F7A 0%, transparent 50%),
+    linear-gradient(135deg, #07091F 0%, #1A0840 100%);
+
+  --gradient-text-cyan-magenta: linear-gradient(90deg, #4DC9FF 0%, #E91E8C 100%);
+  --gradient-text-cyan-purple:  linear-gradient(90deg, #4DC9FF 0%, #8B3FFF 100%);
+  --gradient-card-glow:
+    linear-gradient(135deg, rgba(77,201,255,0.15) 0%, rgba(233,30,140,0.15) 100%);
+
+  /* ── Typography ───────────────────────────────────────────── */
+  --font-family-base:  Inter, system-ui, -apple-system, sans-serif;
+  --font-family-mono:  'JetBrains Mono', 'Courier New', monospace;
+
+  --font-size-display: clamp(2.5rem, 5vw + 1rem, 4.5rem);
+  --font-size-h1:      clamp(2rem, 3vw + 1rem, 3.25rem);
+  --font-size-h2:      clamp(1.5rem, 2vw + 0.75rem, 2.25rem);
+  --font-size-h3:      clamp(1.25rem, 1vw + 0.75rem, 1.5rem);
+  --font-size-body:    1rem;
+  --font-size-small:   0.875rem;
+  --font-size-label:   0.75rem;
+
+  --letter-spacing-display: -0.02em;
+  --letter-spacing-body:     0;
+  --letter-spacing-label:    0.12em;
+
+  --line-height-heading: 1.15;
+  --line-height-body:    1.6;
+
+  /* ── Spacing ──────────────────────────────────────────────── */
+  --space-1:  0.25rem;
+  --space-2:  0.5rem;
+  --space-3:  0.75rem;
+  --space-4:  1rem;
+  --space-6:  1.5rem;
+  --space-8:  2rem;
+  --space-12: 3rem;
+  --space-16: 4rem;
+  --space-24: 6rem;
+  --space-32: 8rem;
+
+  --section-padding-mobile:  var(--space-24);
+  --section-padding-desktop: var(--space-32);
+
+  /* ── Border radius ────────────────────────────────────────── */
+  --radius-sm:   8px;
+  --radius-md:   16px;
+  --radius-lg:   24px;
+  --radius-xl:   32px;
+  --radius-pill: 999px;
+
+  /* ── Shadows & glows ──────────────────────────────────────── */
+  --shadow-card:       0 8px 32px rgba(0, 0, 0, 0.4);
+  --shadow-card-hover: 0 16px 48px rgba(0, 0, 0, 0.5), 0 0 32px rgba(77, 201, 255, 0.15);
+  --glow-cyan:         0 0 24px rgba(77, 201, 255, 0.5);
+  --glow-magenta:      0 0 24px rgba(233, 30, 140, 0.5);
+  --glow-soft:         0 0 60px rgba(77, 201, 255, 0.2);
+
+  /* ── Glassmorphism ────────────────────────────────────────── */
+  --glass-bg:     var(--color-card-bg);
+  --glass-blur:   blur(12px) saturate(140%);
+  --glass-border: 1px solid var(--color-card-border);
+
+  /* ── Animation timings ────────────────────────────────────── */
+  --transition-fast:   150ms ease-out;
+  --transition-normal: 240ms ease-out;
+  --transition-slow:   400ms ease-out;
+
+  /* ── Layout ───────────────────────────────────────────────── */
+  --content-width: 720px;
+  --wide-width:   1280px;
+  --max-width:    1440px;
+}

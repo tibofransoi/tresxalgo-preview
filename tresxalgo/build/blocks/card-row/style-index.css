@@ -1,0 +1,1 @@
+.tx-card-row{display:grid;gap:var(--card-row-gap,var(--space-8));grid-template-columns:1fr}@media(min-width:640px){.tx-card-row{grid-template-columns:repeat(2,1fr)}}@media(min-width:1024px){.tx-card-row{grid-template-columns:repeat(3,1fr)}.tx-card-row:has(>.tx-glass-card:nth-child(2):last-child){grid-template-columns:repeat(2,1fr)}}

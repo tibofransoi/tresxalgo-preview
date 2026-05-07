@@ -1,0 +1,665 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>TresxAlgo — Theme Preview</title>
+
+  <!-- Design tokens -->
+  <link rel="stylesheet" href="tresxalgo/assets/css/tokens.css">
+
+  <!-- Main compiled styles -->
+  <link rel="stylesheet" href="tresxalgo/build/css/main.css">
+
+  <!-- Block styles -->
+  <link rel="stylesheet" href="tresxalgo/build/blocks/section-label/style-index.css">
+  <link rel="stylesheet" href="tresxalgo/build/blocks/section-header/style-index.css">
+  <link rel="stylesheet" href="tresxalgo/build/blocks/glass-card/style-index.css">
+  <link rel="stylesheet" href="tresxalgo/build/blocks/card-row/style-index.css">
+  <link rel="stylesheet" href="tresxalgo/build/blocks/feature-split/style-index.css">
+  <link rel="stylesheet" href="tresxalgo/build/blocks/hero-countdown/style-index.css">
+  <link rel="stylesheet" href="tresxalgo/build/blocks/cta-banner/style-index.css">
+  <link rel="stylesheet" href="tresxalgo/build/blocks/faq/style-index.css">
+  <link rel="stylesheet" href="tresxalgo/build/blocks/stats/style-index.css">
+  <link rel="stylesheet" href="tresxalgo/build/blocks/trusted-by/style-index.css">
+  <link rel="stylesheet" href="tresxalgo/build/blocks/challenge-cta/style-index.css">
+  <link rel="stylesheet" href="tresxalgo/build/blocks/pricing-card/style-index.css">
+
+  <style>
+    /* ── Google Fonts (fallback since local fonts aren't downloaded yet) ── */
+    @import url('https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=JetBrains+Mono:wght@600&display=swap');
+
+    /* ── Preview-specific overrides ────────────────────────────────────── */
+    body { padding-top: 72px; }
+
+    /* Section spacing for preview */
+    .tx-section { padding-top: 6rem; padding-bottom: 6rem; }
+
+    /* ── Trusted-by marquee ─────────────────────────────────────────────── */
+    .tx-trusted-by { text-align: center; padding: var(--space-12) 0; }
+    .tx-trusted-by__heading { font-size: var(--font-size-label); text-transform: uppercase; letter-spacing: var(--letter-spacing-label); color: var(--color-text-faint); margin-bottom: var(--space-8); }
+    .tx-marquee-wrap { overflow: hidden; position: relative; }
+    .tx-marquee-wrap::before, .tx-marquee-wrap::after {
+      content: ''; position: absolute; top: 0; bottom: 0; width: 120px; z-index: 2; pointer-events: none;
+    }
+    .tx-marquee-wrap::before { left: 0; background: linear-gradient(to right, var(--color-bg-deep), transparent); }
+    .tx-marquee-wrap::after  { right: 0; background: linear-gradient(to left, var(--color-bg-deep), transparent); }
+    .tx-marquee { display: flex; align-items: center; gap: 4rem; width: max-content; animation: marquee-scroll 40s linear infinite; }
+    @keyframes marquee-scroll { from { transform: translateX(0); } to { transform: translateX(-50%); } }
+    .tx-marquee:hover { animation-play-state: paused; }
+    .tx-marquee__item { flex-shrink: 0; }
+    .tx-marquee__item img { height: 32px; width: auto; opacity: 0.7; filter: grayscale(30%); transition: opacity 240ms, filter 240ms; }
+    .tx-marquee__item img:hover { opacity: 1; filter: none; }
+    @media (prefers-reduced-motion: reduce) { .tx-marquee { animation: none; flex-wrap: wrap; justify-content: center; } }
+
+    /* ── Stats ──────────────────────────────────────────────────────────── */
+    .tx-stats { padding: var(--space-16) 0; }
+    .tx-stats__grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(200px, 1fr)); gap: var(--space-8); text-align: center; max-width: 900px; margin-inline: auto; }
+    .tx-stats__item { display: flex; flex-direction: column; gap: var(--space-2); align-items: center; }
+    .tx-stats__number {
+      font-family: var(--font-family-mono);
+      font-size: var(--font-size-display);
+      font-weight: 800;
+      background: var(--gradient-text-cyan-magenta);
+      -webkit-background-clip: text; background-clip: text;
+      -webkit-text-fill-color: transparent;
+      line-height: 1;
+    }
+    .tx-stats__label { font-size: var(--font-size-small); color: var(--color-text-muted); text-transform: uppercase; letter-spacing: var(--letter-spacing-label); }
+
+    /* ── Challenge CTA ──────────────────────────────────────────────────── */
+    .tx-challenge-cta {
+      display: grid; grid-template-columns: 1fr; gap: var(--space-12); align-items: center;
+      padding: var(--space-12);
+      background: var(--color-card-bg);
+      backdrop-filter: var(--glass-blur); -webkit-backdrop-filter: var(--glass-blur);
+      border: 1px solid var(--color-card-border);
+      border-radius: var(--radius-xl);
+      position: relative; overflow: hidden;
+    }
+    .tx-challenge-cta--strong::before {
+      content: '';
+      position: absolute; inset: 0;
+      background: linear-gradient(270deg, rgba(77,201,255,0.05), rgba(233,30,140,0.07), rgba(139,63,255,0.05));
+      background-size: 400% 400%;
+      animation: gradient-sweep 8s ease infinite;
+    }
+    @keyframes gradient-sweep { 0% { background-position: 0% 50%; } 50% { background-position: 100% 50%; } 100% { background-position: 0% 50%; } }
+    @media (prefers-reduced-motion: reduce) { .tx-challenge-cta--strong::before { animation: none; } }
+    @media (min-width: 768px) { .tx-challenge-cta { grid-template-columns: 1fr 1fr; } }
+    .tx-challenge-cta__text { position: relative; z-index: 1; display: flex; flex-direction: column; gap: var(--space-4); }
+    .tx-challenge-cta__heading { font-size: var(--font-size-h2); font-weight: 800; color: var(--color-text-primary); margin: 0; letter-spacing: var(--letter-spacing-display); }
+    .tx-challenge-cta__body { color: var(--color-text-muted); line-height: var(--line-height-body); margin: 0; }
+    .tx-challenge-cta__image-col { position: relative; z-index: 1; }
+    .tx-challenge-cta__img { width: 100%; border-radius: var(--radius-xl); box-shadow: var(--shadow-card), 0 0 30px rgba(77,201,255,0.15); }
+    .tx-challenge-cta__img-placeholder {
+      width: 100%; aspect-ratio: 4/3;
+      background: linear-gradient(135deg, rgba(77,201,255,0.1), rgba(139,63,255,0.15));
+      border: 1px solid var(--color-card-border-hi);
+      border-radius: var(--radius-xl);
+      display: flex; align-items: center; justify-content: center;
+      color: var(--color-text-faint); font-size: var(--font-size-small);
+    }
+
+    /* ── Pricing card ───────────────────────────────────────────────────── */
+    .tx-pricing-card {
+      background: var(--color-card-bg);
+      backdrop-filter: var(--glass-blur); -webkit-backdrop-filter: var(--glass-blur);
+      border: 1px solid var(--color-card-border);
+      border-radius: var(--radius-xl);
+      padding: var(--space-8);
+      display: flex; flex-direction: column; gap: var(--space-6);
+      position: relative;
+      transition: border-color 240ms, box-shadow 240ms;
+    }
+    .tx-pricing-card--popular { border-color: rgba(77,201,255,0.4); box-shadow: 0 0 40px rgba(77,201,255,0.15); }
+    .tx-pricing-card__badge {
+      position: absolute; top: -14px; left: 50%; transform: translateX(-50%);
+      padding: 4px 16px; border-radius: var(--radius-pill);
+      background: var(--gradient-text-cyan-magenta); color: #07091F;
+      font-size: var(--font-size-label); font-weight: 700; text-transform: uppercase; letter-spacing: 0.08em;
+      white-space: nowrap;
+    }
+    .tx-pricing-card__name { font-size: var(--font-size-label); font-weight: 600; text-transform: uppercase; letter-spacing: var(--letter-spacing-label); color: var(--color-text-faint); }
+    .tx-pricing-card__price-row { display: flex; align-items: baseline; gap: 4px; }
+    .tx-pricing-card__price {
+      font-family: var(--font-family-mono); font-size: var(--font-size-display); font-weight: 600;
+      background: var(--gradient-text-cyan-magenta);
+      -webkit-background-clip: text; background-clip: text; -webkit-text-fill-color: transparent;
+    }
+    .tx-pricing-card__period { font-size: var(--font-size-small); color: var(--color-text-faint); }
+    .tx-pricing-card__desc { font-size: var(--font-size-small); color: var(--color-text-muted); }
+    .tx-pricing-card__features { list-style: none; display: flex; flex-direction: column; gap: var(--space-3); }
+    .tx-pricing-card__features li { display: flex; align-items: center; gap: var(--space-3); color: var(--color-text-muted); font-size: var(--font-size-small); }
+    .tx-pricing-card__features li::before { content: '✓'; color: var(--color-accent-cyan); font-weight: 700; flex-shrink: 0; }
+
+    /* ── FAQ ────────────────────────────────────────────────────────────── */
+    .tx-faq { max-width: 800px; margin-inline: auto; }
+    .tx-faq__list { display: flex; flex-direction: column; gap: 0.75rem; }
+    .tx-faq__item {
+      background: var(--color-card-bg);
+      backdrop-filter: var(--glass-blur); -webkit-backdrop-filter: var(--glass-blur);
+      border: 1px solid var(--color-card-border);
+      border-radius: var(--radius-md); overflow: hidden;
+      transition: border-color var(--transition-normal);
+    }
+    .tx-faq__item.is-open { border-color: var(--color-card-border-hi); }
+    .tx-faq__item.is-open .tx-faq__question { border-left: 3px solid var(--color-accent-cyan); }
+    .tx-faq__item.is-open .tx-faq__chevron { transform: rotate(180deg); }
+    .tx-faq__question {
+      width: 100%; display: flex; align-items: center; justify-content: space-between; gap: 1rem;
+      padding: 1.5rem 2rem;
+      background: transparent; border: none; border-left: 3px solid transparent;
+      color: var(--color-text-primary);
+      font-family: var(--font-family-base); font-size: var(--font-size-body); font-weight: 600;
+      text-align: left; cursor: pointer;
+      transition: border-color var(--transition-normal), background var(--transition-fast);
+    }
+    .tx-faq__question:hover { background: rgba(255,255,255,0.03); }
+    .tx-faq__chevron { flex-shrink: 0; color: var(--color-text-faint); transition: transform var(--transition-normal); }
+    .tx-faq__answer { padding: 0 2rem 1.5rem; color: var(--color-text-muted); line-height: 1.6; display: none; }
+    .tx-faq__item.is-open .tx-faq__answer { display: block; }
+
+    /* ── Testimonial ────────────────────────────────────────────────────── */
+    .tx-testimonial {
+      background: var(--color-card-bg);
+      backdrop-filter: var(--glass-blur); -webkit-backdrop-filter: var(--glass-blur);
+      border: 1px solid var(--color-card-border);
+      border-radius: var(--radius-xl); padding: var(--space-8);
+      display: flex; flex-direction: column; gap: var(--space-6);
+    }
+    .tx-testimonial__stars { color: var(--color-accent-cyan); font-size: 1.125rem; letter-spacing: 2px; }
+    .tx-testimonial__quote { font-size: var(--font-size-h3); font-style: italic; color: var(--color-text-primary); line-height: 1.5; }
+    .tx-testimonial__author { display: flex; align-items: center; gap: 1rem; }
+    .tx-testimonial__avatar-placeholder { width: 48px; height: 48px; border-radius: 50%; background: var(--gradient-text-cyan-magenta); border: 2px solid var(--color-card-border-hi); display: flex; align-items: center; justify-content: center; font-weight: 700; color: #07091F; flex-shrink: 0; }
+    .tx-testimonial__name { font-weight: 600; color: var(--color-text-primary); font-size: var(--font-size-small); }
+    .tx-testimonial__title { font-size: var(--font-size-label); color: var(--color-text-faint); text-transform: uppercase; letter-spacing: var(--letter-spacing-label); }
+
+    /* ── Preview label ──────────────────────────────────────────────────── */
+    .preview-badge {
+      position: fixed; bottom: 1.5rem; right: 1.5rem; z-index: 9999;
+      background: rgba(77,201,255,0.15); border: 1px solid rgba(77,201,255,0.3);
+      backdrop-filter: blur(12px); -webkit-backdrop-filter: blur(12px);
+      border-radius: var(--radius-pill); padding: 0.5rem 1rem;
+      font-size: 0.75rem; font-weight: 600; color: var(--color-accent-cyan);
+      text-transform: uppercase; letter-spacing: 0.08em;
+    }
+  </style>
+</head>
+<body>
+
+<!-- ── Header ─────────────────────────────────────────────────────────── -->
+<header class="tx-header" role="banner">
+  <div class="tx-header__inner">
+    <a href="#" class="tx-logo" aria-label="TresxAlgo — Home">
+      <img src="https://tresxalgo.com/wp-content/uploads/2025/04/Logo-White.png"
+           alt="TresxAlgo" width="160" height="40"
+           onerror="this.style.display='none'; this.nextElementSibling.style.display='block'">
+      <span style="display:none; font-size:1.25rem; font-weight:800; background:var(--gradient-text-cyan-magenta); -webkit-background-clip:text; background-clip:text; -webkit-text-fill-color:transparent;">TresxAlgo</span>
+    </a>
+
+    <nav id="tx-primary-nav" aria-label="Primary">
+      <ul class="tx-nav">
+        <li class="nav-item has-dropdown">
+          <a href="#" class="nav-link" aria-haspopup="true" aria-expanded="false">Discover
+            <svg class="nav-chevron" aria-hidden="true" xmlns="http://www.w3.org/2000/svg" width="12" height="12" viewBox="0 0 12 12"><path d="M2 4l4 4 4-4" stroke="currentColor" stroke-width="1.5" fill="none" stroke-linecap="round" stroke-linejoin="round"/></svg>
+          </a>
+          <ul class="dropdown">
+            <li><a href="#" class="nav-link">About</a></li>
+            <li><a href="#" class="nav-link">Future Plans</a></li>
+            <li><a href="#" class="nav-link">Market Insights</a></li>
+            <li><a href="#" class="nav-link">Blog</a></li>
+          </ul>
+        </li>
+        <li class="nav-item has-dropdown">
+          <a href="#" class="nav-link" aria-haspopup="true" aria-expanded="false">Network
+            <svg class="nav-chevron" aria-hidden="true" xmlns="http://www.w3.org/2000/svg" width="12" height="12" viewBox="0 0 12 12"><path d="M2 4l4 4 4-4" stroke="currentColor" stroke-width="1.5" fill="none" stroke-linecap="round" stroke-linejoin="round"/></svg>
+          </a>
+          <ul class="dropdown">
+            <li><a href="#" class="nav-link">Community</a></li>
+            <li><a href="#" class="nav-link">Affiliate Program</a></li>
+            <li><a href="#" class="nav-link">Updates</a></li>
+            <li><a href="#" class="nav-link">Trading Platforms</a></li>
+          </ul>
+        </li>
+        <li class="nav-item has-dropdown">
+          <a href="#" class="nav-link" aria-haspopup="true" aria-expanded="false">Tools
+            <svg class="nav-chevron" aria-hidden="true" xmlns="http://www.w3.org/2000/svg" width="12" height="12" viewBox="0 0 12 12"><path d="M2 4l4 4 4-4" stroke="currentColor" stroke-width="1.5" fill="none" stroke-linecap="round" stroke-linejoin="round"/></svg>
+          </a>
+          <ul class="dropdown">
+            <li><a href="#" class="nav-link">Indicators</a></li>
+            <li><a href="#" class="nav-link">Pro Tools</a></li>
+            <li><a href="#" class="nav-link">Charting Platform</a></li>
+            <li><a href="#" class="nav-link">Tool Kit</a></li>
+          </ul>
+        </li>
+        <li class="nav-item has-dropdown">
+          <a href="#" class="nav-link" aria-haspopup="true" aria-expanded="false">Challenge 1.2
+            <svg class="nav-chevron" aria-hidden="true" xmlns="http://www.w3.org/2000/svg" width="12" height="12" viewBox="0 0 12 12"><path d="M2 4l4 4 4-4" stroke="currentColor" stroke-width="1.5" fill="none" stroke-linecap="round" stroke-linejoin="round"/></svg>
+          </a>
+          <ul class="dropdown">
+            <li><a href="#" class="nav-link">Challenge</a></li>
+            <li><a href="#" class="nav-link">How It Works</a></li>
+            <li><a href="#" class="nav-link">Join Challenge</a></li>
+          </ul>
+        </li>
+        <li class="nav-item has-dropdown">
+          <a href="#" class="nav-link" aria-haspopup="true" aria-expanded="false">Account
+            <svg class="nav-chevron" aria-hidden="true" xmlns="http://www.w3.org/2000/svg" width="12" height="12" viewBox="0 0 12 12"><path d="M2 4l4 4 4-4" stroke="currentColor" stroke-width="1.5" fill="none" stroke-linecap="round" stroke-linejoin="round"/></svg>
+          </a>
+          <ul class="dropdown">
+            <li><a href="#" class="nav-link">Login</a></li>
+            <li><a href="#" class="nav-link">My Account</a></li>
+            <li><a href="#" class="nav-link">Contact</a></li>
+          </ul>
+        </li>
+      </ul>
+    </nav>
+
+    <div class="tx-header__cta">
+      <a href="#" class="tx-btn tx-btn--primary">Sign Up</a>
+    </div>
+
+    <button class="tx-hamburger" aria-controls="tx-mobile-nav" aria-expanded="false" aria-label="Open menu">
+      <span></span><span></span><span></span>
+    </button>
+  </div>
+</header>
+
+<nav id="tx-mobile-nav" class="tx-mobile-nav" aria-label="Mobile navigation">
+  <ul>
+    <li><a href="#" class="nav-link">Discover</a></li>
+    <li><a href="#" class="nav-link">Network</a></li>
+    <li><a href="#" class="nav-link">Tools</a></li>
+    <li><a href="#" class="nav-link">Challenge 1.2</a></li>
+    <li><a href="#" class="nav-link">Account</a></li>
+  </ul>
+  <div style="margin-top:2rem"><a href="#" class="tx-btn tx-btn--primary">Sign Up</a></div>
+</nav>
+
+<main id="content">
+
+  <!-- ── Hero with Countdown ───────────────────────────────────────── -->
+  <section class="tx-hero tx-hero--default" aria-label="Hero section">
+    <div class="tx-hero__orb" aria-hidden="true"></div>
+    <div class="tx-hero__inner">
+      <p class="tx-hero__eyebrow tx-section-label tx-section-label--cyan-magenta">
+        <span class="tx-section-label__text">Let's Celebrate Freedom</span>
+      </p>
+      <h1 class="tx-hero__headline gradient-text-cyan-magenta">Indicator Launch – 17 August 2026</h1>
+      <p class="tx-hero__sub">Be one of the first 100 subscribers and get exclusively rewarded.</p>
+
+      <div class="tx-countdown" data-target="2026-08-17T00:00:00Z" role="timer" aria-label="Countdown to launch">
+        <div class="tx-countdown__unit">
+          <span class="tx-countdown__digit" data-unit="days">00</span>
+          <span class="tx-countdown__label">Days</span>
+        </div>
+        <div class="tx-countdown__unit">
+          <span class="tx-countdown__digit" data-unit="hours">00</span>
+          <span class="tx-countdown__label">Hours</span>
+        </div>
+        <div class="tx-countdown__unit">
+          <span class="tx-countdown__digit" data-unit="minutes">00</span>
+          <span class="tx-countdown__label">Minutes</span>
+        </div>
+        <div class="tx-countdown__unit">
+          <span class="tx-countdown__digit" data-unit="seconds">00</span>
+          <span class="tx-countdown__label">Seconds</span>
+        </div>
+      </div>
+
+      <a href="#" class="tx-btn tx-btn--primary tx-btn--pulse tx-hero__cta">Sign Up Now →</a>
+    </div>
+  </section>
+
+  <!-- ── Who Are We ─────────────────────────────────────────────────── -->
+  <section class="tx-section">
+    <div class="tx-container">
+      <div class="tx-feature-split tx-feature-split--right tx-feature-split--card">
+        <div class="tx-feature-split__text-col">
+          <p class="tx-section-label tx-section-label--cyan-magenta"><span class="tx-section-label__text">Who Are We</span></p>
+          <h2 class="tx-feature-split__heading">Your Partner In Indicators</h2>
+          <p class="tx-feature-split__body">We build precision-crafted tools designed to elevate your edge in all markets. We're here to help you trade smarter, with clarity and confidence — every step of the way.</p>
+          <a href="#" class="tx-btn tx-btn--ghost">More about Us <span class="tx-btn__arrow">→</span></a>
+        </div>
+        <div class="tx-feature-split__image-col tx-feature-image">
+          <div class="tx-feature-split__img-placeholder">Add image in WordPress editor</div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ── Stats Strip ────────────────────────────────────────────────── -->
+  <div class="tx-section" style="padding-top:0">
+    <div class="tx-container">
+      <div class="tx-stats">
+        <div class="tx-stats__grid">
+          <div class="tx-stats__item">
+            <span class="tx-stats__number">21+</span>
+            <span class="tx-stats__label">Premium Indicators</span>
+          </div>
+          <div class="tx-stats__item">
+            <span class="tx-stats__number" style="font-size:var(--font-size-h2)">Crypto · Forex · Stocks</span>
+            <span class="tx-stats__label">& Commodities</span>
+          </div>
+          <div class="tx-stats__item">
+            <span class="tx-stats__number">24/7</span>
+            <span class="tx-stats__label">Community Support</span>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- ── Indicator Showcase ─────────────────────────────────────────── -->
+  <section class="tx-section">
+    <div class="tx-container">
+      <div class="tx-section-header tx-section-header--center" style="margin-bottom:var(--space-12)">
+        <p class="tx-section-label tx-section-label--cyan-magenta"><span class="tx-section-label__text">Pro Indicators</span></p>
+        <h2 class="tx-section-header__heading gradient-text-cyan-magenta">Built to Outperform, Designed for Precision</h2>
+        <p class="tx-section-header__sub">Premium indicators engineered to deliver precision across every market condition.</p>
+      </div>
+
+      <!-- Sample indicator cards (marquee style) -->
+      <div class="tx-marquee-wrap" style="padding:1rem 0">
+        <div class="tx-marquee" style="gap:1.5rem">
+          <!-- 6 sample cards, duplicated for loop -->
+          <div class="tx-glass-card" style="width:260px;flex-shrink:0">
+            <div style="background:linear-gradient(135deg,rgba(77,201,255,0.2),rgba(139,63,255,0.2));aspect-ratio:16/9;border-radius:var(--radius-xl) var(--radius-xl) 0 0;display:flex;align-items:center;justify-content:center;font-size:2rem">📈</div>
+            <div class="tx-glass-card__body"><h3 class="tx-glass-card__heading" style="font-size:var(--font-size-small)">Indicator 01</h3><p class="tx-glass-card__body-text" style="font-size:var(--font-size-label)">Edit title &amp; description in WordPress</p></div>
+          </div>
+          <div class="tx-glass-card" style="width:260px;flex-shrink:0">
+            <div style="background:linear-gradient(135deg,rgba(233,30,140,0.2),rgba(77,201,255,0.2));aspect-ratio:16/9;border-radius:var(--radius-xl) var(--radius-xl) 0 0;display:flex;align-items:center;justify-content:center;font-size:2rem">📊</div>
+            <div class="tx-glass-card__body"><h3 class="tx-glass-card__heading" style="font-size:var(--font-size-small)">Indicator 02</h3><p class="tx-glass-card__body-text" style="font-size:var(--font-size-label)">Edit title &amp; description in WordPress</p></div>
+          </div>
+          <div class="tx-glass-card" style="width:260px;flex-shrink:0">
+            <div style="background:linear-gradient(135deg,rgba(139,63,255,0.2),rgba(77,201,255,0.2));aspect-ratio:16/9;border-radius:var(--radius-xl) var(--radius-xl) 0 0;display:flex;align-items:center;justify-content:center;font-size:2rem">🎯</div>
+            <div class="tx-glass-card__body"><h3 class="tx-glass-card__heading" style="font-size:var(--font-size-small)">Indicator 03</h3><p class="tx-glass-card__body-text" style="font-size:var(--font-size-label)">Edit title &amp; description in WordPress</p></div>
+          </div>
+          <div class="tx-glass-card" style="width:260px;flex-shrink:0">
+            <div style="background:linear-gradient(135deg,rgba(77,201,255,0.15),rgba(233,30,140,0.15));aspect-ratio:16/9;border-radius:var(--radius-xl) var(--radius-xl) 0 0;display:flex;align-items:center;justify-content:center;font-size:2rem">⚡</div>
+            <div class="tx-glass-card__body"><h3 class="tx-glass-card__heading" style="font-size:var(--font-size-small)">Indicator 04</h3><p class="tx-glass-card__body-text" style="font-size:var(--font-size-label)">Edit title &amp; description in WordPress</p></div>
+          </div>
+          <div class="tx-glass-card" style="width:260px;flex-shrink:0">
+            <div style="background:linear-gradient(135deg,rgba(139,63,255,0.2),rgba(233,30,140,0.15));aspect-ratio:16/9;border-radius:var(--radius-xl) var(--radius-xl) 0 0;display:flex;align-items:center;justify-content:center;font-size:2rem">🔮</div>
+            <div class="tx-glass-card__body"><h3 class="tx-glass-card__heading" style="font-size:var(--font-size-small)">Indicator 05</h3><p class="tx-glass-card__body-text" style="font-size:var(--font-size-label)">Edit title &amp; description in WordPress</p></div>
+          </div>
+          <!-- Duplicates for infinite loop -->
+          <div class="tx-glass-card" style="width:260px;flex-shrink:0" aria-hidden="true">
+            <div style="background:linear-gradient(135deg,rgba(77,201,255,0.2),rgba(139,63,255,0.2));aspect-ratio:16/9;border-radius:var(--radius-xl) var(--radius-xl) 0 0;display:flex;align-items:center;justify-content:center;font-size:2rem">📈</div>
+            <div class="tx-glass-card__body"><h3 class="tx-glass-card__heading" style="font-size:var(--font-size-small)">Indicator 01</h3><p class="tx-glass-card__body-text" style="font-size:var(--font-size-label)">Edit title &amp; description in WordPress</p></div>
+          </div>
+          <div class="tx-glass-card" style="width:260px;flex-shrink:0" aria-hidden="true">
+            <div style="background:linear-gradient(135deg,rgba(233,30,140,0.2),rgba(77,201,255,0.2));aspect-ratio:16/9;border-radius:var(--radius-xl) var(--radius-xl) 0 0;display:flex;align-items:center;justify-content:center;font-size:2rem">📊</div>
+            <div class="tx-glass-card__body"><h3 class="tx-glass-card__heading" style="font-size:var(--font-size-small)">Indicator 02</h3><p class="tx-glass-card__body-text" style="font-size:var(--font-size-label)">Edit title &amp; description in WordPress</p></div>
+          </div>
+          <div class="tx-glass-card" style="width:260px;flex-shrink:0" aria-hidden="true">
+            <div style="background:linear-gradient(135deg,rgba(139,63,255,0.2),rgba(77,201,255,0.2));aspect-ratio:16/9;border-radius:var(--radius-xl) var(--radius-xl) 0 0;display:flex;align-items:center;justify-content:center;font-size:2rem">🎯</div>
+            <div class="tx-glass-card__body"><h3 class="tx-glass-card__heading" style="font-size:var(--font-size-small)">Indicator 03</h3><p class="tx-glass-card__body-text" style="font-size:var(--font-size-label)">Edit title &amp; description in WordPress</p></div>
+          </div>
+          <div class="tx-glass-card" style="width:260px;flex-shrink:0" aria-hidden="true">
+            <div style="background:linear-gradient(135deg,rgba(77,201,255,0.15),rgba(233,30,140,0.15));aspect-ratio:16/9;border-radius:var(--radius-xl) var(--radius-xl) 0 0;display:flex;align-items:center;justify-content:center;font-size:2rem">⚡</div>
+            <div class="tx-glass-card__body"><h3 class="tx-glass-card__heading" style="font-size:var(--font-size-small)">Indicator 04</h3><p class="tx-glass-card__body-text" style="font-size:var(--font-size-label)">Edit title &amp; description in WordPress</p></div>
+          </div>
+          <div class="tx-glass-card" style="width:260px;flex-shrink:0" aria-hidden="true">
+            <div style="background:linear-gradient(135deg,rgba(139,63,255,0.2),rgba(233,30,140,0.15));aspect-ratio:16/9;border-radius:var(--radius-xl) var(--radius-xl) 0 0;display:flex;align-items:center;justify-content:center;font-size:2rem">🔮</div>
+            <div class="tx-glass-card__body"><h3 class="tx-glass-card__heading" style="font-size:var(--font-size-small)">Indicator 05</h3><p class="tx-glass-card__body-text" style="font-size:var(--font-size-label)">Edit title &amp; description in WordPress</p></div>
+          </div>
+        </div>
+      </div>
+      <div style="text-align:center;margin-top:var(--space-8)">
+        <a href="#" class="tx-btn tx-btn--ghost">Explore All Tools <span class="tx-btn__arrow">→</span></a>
+      </div>
+    </div>
+  </section>
+
+  <!-- ── Challenge CTA ──────────────────────────────────────────────── -->
+  <section class="tx-section" style="padding-top:0">
+    <div class="tx-container">
+      <div class="tx-challenge-cta tx-challenge-cta--strong">
+        <div class="tx-challenge-cta__text">
+          <p class="tx-section-label tx-section-label--cyan-magenta"><span class="tx-section-label__text">Challenge 1.2</span></p>
+          <h2 class="tx-challenge-cta__heading">The Challenge</h2>
+          <p class="tx-challenge-cta__body">Compete, grow, and earn rewards by completing our trading challenge. Real accountability, real results.</p>
+          <a href="#" class="tx-btn tx-btn--primary">Access The Challenge →</a>
+        </div>
+        <div class="tx-challenge-cta__image-col">
+          <div class="tx-challenge-cta__img-placeholder">Challenge image (upload in WordPress)</div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ── Community ─────────────────────────────────────────────────── -->
+  <section class="tx-section">
+    <div class="tx-container">
+      <div class="tx-feature-split tx-feature-split--left tx-feature-split--card">
+        <div class="tx-feature-split__image-col tx-feature-image">
+          <div class="tx-feature-split__img-placeholder">Community image (upload in WordPress)</div>
+        </div>
+        <div class="tx-feature-split__text-col">
+          <p class="tx-section-label tx-section-label--cyan-magenta"><span class="tx-section-label__text">Our Community</span></p>
+          <h2 class="tx-feature-split__heading">A Community That Grows With You</h2>
+          <p class="tx-feature-split__body">Join thousands of traders sharing insights, strategies, and support. Our community keeps you accountable and inspired every step of the way.</p>
+          <a href="#" class="tx-btn tx-btn--ghost">Join Our Community <span class="tx-btn__arrow">→</span></a>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ── Three-Card Row ─────────────────────────────────────────────── -->
+  <section class="tx-section" style="padding-top:0">
+    <div class="tx-container">
+      <div class="tx-card-row">
+        <div class="tx-glass-card">
+          <div class="tx-glass-card__body">
+            <p class="tx-section-label tx-section-label--cyan-magenta"><span class="tx-section-label__text">Affiliate & Rewards</span></p>
+            <h3 class="tx-glass-card__heading">Powered by Tresx Algo</h3>
+            <p class="tx-glass-card__body-text">Become more than a trader — become a partner. Earn rewards for every trader you bring into the ecosystem.</p>
+            <a href="#" class="tx-btn tx-btn--ghost">Get Access <span class="tx-btn__arrow">→</span></a>
+          </div>
+        </div>
+        <div class="tx-glass-card">
+          <div class="tx-glass-card__body">
+            <p class="tx-section-label tx-section-label--cyan-magenta"><span class="tx-section-label__text">Indicators Platform</span></p>
+            <h3 class="tx-glass-card__heading">Access via TradingView</h3>
+            <p class="tx-glass-card__body-text">Your gateway to our full indicator suite, built natively on TradingView for the world's most popular charting platform.</p>
+            <a href="#" class="tx-btn tx-btn--ghost">Get Access <span class="tx-btn__arrow">→</span></a>
+          </div>
+        </div>
+        <div class="tx-glass-card">
+          <div class="tx-glass-card__body">
+            <p class="tx-section-label tx-section-label--cyan-magenta"><span class="tx-section-label__text">Trading Exchanges</span></p>
+            <h3 class="tx-glass-card__heading">Trade with the best</h3>
+            <p class="tx-glass-card__body-text">Trade safely on top-tier, regulated exchanges. We've vetted the best platforms so you don't have to.</p>
+            <a href="#" class="tx-btn tx-btn--ghost">Get Access <span class="tx-btn__arrow">→</span></a>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ── Trusted-By Marquee ─────────────────────────────────────────── -->
+  <section class="tx-section" style="padding-top:0">
+    <div class="tx-container">
+      <div class="tx-trusted-by">
+        <p class="tx-trusted-by__heading">Trusted Integrations</p>
+        <div class="tx-marquee-wrap">
+          <div class="tx-marquee">
+            <div class="tx-marquee__item"><img src="tresxalgo/assets/img/partners/bybit.svg" alt="Bybit" height="32"></div>
+            <div class="tx-marquee__item"><img src="tresxalgo/assets/img/partners/tradingview.svg" alt="TradingView" height="32"></div>
+            <div class="tx-marquee__item"><img src="tresxalgo/assets/img/partners/binance.svg" alt="Binance" height="32"></div>
+            <!-- Duplicates for infinite scroll -->
+            <div class="tx-marquee__item" aria-hidden="true"><img src="tresxalgo/assets/img/partners/bybit.svg" alt="" height="32"></div>
+            <div class="tx-marquee__item" aria-hidden="true"><img src="tresxalgo/assets/img/partners/tradingview.svg" alt="" height="32"></div>
+            <div class="tx-marquee__item" aria-hidden="true"><img src="tresxalgo/assets/img/partners/binance.svg" alt="" height="32"></div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ── FAQ Sample ─────────────────────────────────────────────────── -->
+  <section class="tx-section" style="padding-top:0">
+    <div class="tx-container">
+      <div class="tx-section-header tx-section-header--center" style="margin-bottom:var(--space-12)">
+        <p class="tx-section-label tx-section-label--cyan-magenta"><span class="tx-section-label__text">FAQ</span></p>
+        <h2 class="tx-section-header__heading">Frequently Asked Questions</h2>
+      </div>
+      <div class="tx-faq">
+        <div class="tx-faq__list">
+          <div class="tx-faq__item is-open">
+            <button class="tx-faq__question" type="button" aria-expanded="true">
+              <span>What is TresxAlgo?</span>
+              <svg class="tx-faq__chevron" xmlns="http://www.w3.org/2000/svg" width="20" height="20" viewBox="0 0 20 20" fill="none"><path d="M5 7.5l5 5 5-5" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg>
+            </button>
+            <div class="tx-faq__answer"><p>TresxAlgo is a platform offering premium trading indicators and educational tools for traders across crypto, forex, stocks, and commodities.</p></div>
+          </div>
+          <div class="tx-faq__item">
+            <button class="tx-faq__question" type="button" aria-expanded="false">
+              <span>How do I access the indicators?</span>
+              <svg class="tx-faq__chevron" xmlns="http://www.w3.org/2000/svg" width="20" height="20" viewBox="0 0 20 20" fill="none"><path d="M5 7.5l5 5 5-5" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg>
+            </button>
+            <div class="tx-faq__answer"><p>After signing up you'll receive a TradingView invitation link. All indicators are added to your account within 24 hours.</p></div>
+          </div>
+          <div class="tx-faq__item">
+            <button class="tx-faq__question" type="button" aria-expanded="false">
+              <span>Is this financial advice?</span>
+              <svg class="tx-faq__chevron" xmlns="http://www.w3.org/2000/svg" width="20" height="20" viewBox="0 0 20 20" fill="none"><path d="M5 7.5l5 5 5-5" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg>
+            </button>
+            <div class="tx-faq__answer"><p>No. All information, tools, indicators, and resources are strictly for educational purposes only.</p></div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ── CTA Banner ─────────────────────────────────────────────────── -->
+  <section class="tx-section">
+    <div class="tx-container">
+      <div class="tx-cta-banner tx-cta-banner--intense">
+        <div class="tx-cta-banner__inner">
+          <h2 class="tx-cta-banner__heading">Ready to trust the numbers?</h2>
+          <p class="tx-cta-banner__sub">Join the next 100 traders building their edge.</p>
+          <div class="tx-cta-banner__actions">
+            <a href="#" class="tx-btn tx-btn--primary tx-btn--pulse">Sign Up Now</a>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+</main>
+
+<!-- ── Footer ─────────────────────────────────────────────────────────── -->
+<footer class="tx-footer" role="contentinfo">
+  <div class="tx-footer__inner">
+    <div class="tx-footer__grid">
+      <div class="tx-footer__col-brand">
+        <a href="#" class="tx-logo">
+          <img src="https://tresxalgo.com/wp-content/uploads/2025/04/Logo-White.png" alt="TresxAlgo" width="140" height="36"
+               onerror="this.style.display='none'; this.nextElementSibling.style.display='block'">
+          <span style="display:none;font-size:1.1rem;font-weight:800;background:var(--gradient-text-cyan-magenta);-webkit-background-clip:text;background-clip:text;-webkit-text-fill-color:transparent;">TresxAlgo</span>
+        </a>
+        <p class="tx-footer__tagline">Trust The Numbers</p>
+        <p class="tx-footer__disclaimer">Disclaimer: All information, tools, indicators, and resources provided by Tresx Algo are strictly for educational purposes only. We do not offer financial advice, investment recommendations, or signals. Always conduct your own research and consult with a licensed financial advisor before making any trading or investment decisions. Trading involves risk, and you are solely responsible for your own actions and outcomes.</p>
+      </div>
+      <div>
+        <p class="tx-footer__col-title">Quick Links</p>
+        <ul class="tx-footer__links">
+          <li><a href="#">Home</a></li>
+          <li><a href="#">About</a></li>
+          <li><a href="#">Pro Tools</a></li>
+          <li><a href="#">Challenge 1.2</a></li>
+          <li><a href="#">Sign Up</a></li>
+          <li><a href="#">Login</a></li>
+        </ul>
+      </div>
+      <div>
+        <p class="tx-footer__col-title">Support & Legal</p>
+        <ul class="tx-footer__links">
+          <li><a href="#">FAQ</a></li>
+          <li><a href="#">Privacy Policy</a></li>
+          <li><a href="#">Terms of Use</a></li>
+          <li><a href="#">Cookie Policy</a></li>
+          <li><a href="#">Rules & Regulations</a></li>
+        </ul>
+      </div>
+      <div>
+        <p class="tx-footer__col-title">Contact</p>
+        <a href="mailto:info@tresxalgo.com" class="tx-footer__contact-email">
+          <svg aria-hidden="true" xmlns="http://www.w3.org/2000/svg" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><rect x="2" y="4" width="20" height="16" rx="2"/><path d="m22 7-8.97 5.7a1.94 1.94 0 0 1-2.06 0L2 7"/></svg>
+          info@tresxalgo.com
+        </a>
+      </div>
+    </div>
+    <div class="tx-footer__bottom">
+      <p class="tx-footer__copyright">&copy; 2026 TresxAlgo. All rights reserved.</p>
+    </div>
+  </div>
+</footer>
+
+<!-- Preview label -->
+<div class="preview-badge">Static Preview</div>
+
+<!-- ── Scripts ─────────────────────────────────────────────────────────── -->
+<script src="tresxalgo/assets/js/starfield.js" defer></script>
+<script src="tresxalgo/assets/js/animations.js" defer></script>
+<script src="tresxalgo/assets/js/header.js" defer></script>
+
+<!-- Countdown -->
+<script>
+(function () {
+  const countdowns = document.querySelectorAll('.tx-countdown[data-target]');
+  if (!countdowns.length) return;
+  const reducedMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+  function pad(n) { return String(n).padStart(2, '0'); }
+  function getTimeLeft(target) {
+    const diff = target - Date.now();
+    if (diff <= 0) return { days: 0, hours: 0, minutes: 0, seconds: 0 };
+    return {
+      days:    Math.floor(diff / 86400000),
+      hours:   Math.floor((diff / 3600000) % 24),
+      minutes: Math.floor((diff / 60000)   % 60),
+      seconds: Math.floor((diff / 1000)    % 60),
+    };
+  }
+  countdowns.forEach(function(el) {
+    const target   = new Date(el.dataset.target).getTime();
+    const digitEls = {};
+    el.querySelectorAll('[data-unit]').forEach(function(d) { digitEls[d.dataset.unit] = d; });
+    function flip(el, newVal) {
+      if (el.textContent === newVal) return;
+      if (reducedMotion) { el.textContent = newVal; return; }
+      el.style.transform = 'scaleY(0)'; el.style.opacity = '0';
+      setTimeout(function() { el.textContent = newVal; el.style.transform = 'scaleY(1)'; el.style.opacity = '1'; }, 200);
+    }
+    function tick() {
+      const t = getTimeLeft(target);
+      flip(digitEls.days,    pad(t.days));
+      flip(digitEls.hours,   pad(t.hours));
+      flip(digitEls.minutes, pad(t.minutes));
+      flip(digitEls.seconds, pad(t.seconds));
+    }
+    setInterval(tick, 1000);
+    tick();
+  });
+})();
+</script>
+
+<!-- FAQ accordion -->
+<script>
+document.querySelectorAll('.tx-faq__item').forEach(function(item) {
+  const btn    = item.querySelector('.tx-faq__question');
+  const answer = item.querySelector('.tx-faq__answer');
+  if (!btn || !answer) return;
+  btn.addEventListener('click', function() {
+    const isOpen = item.classList.contains('is-open');
+    item.classList.toggle('is-open', !isOpen);
+    btn.setAttribute('aria-expanded', String(!isOpen));
+  });
+});
+</script>
+
+</body>
+</html>
